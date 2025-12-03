@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables for React Flow Nodes & Edges */
+:root {
+  --node-bg: #ffffff;        /* Light mode: white */
+  --node-text: #0f172a;      /* Light mode: dark slate */
+  --node-border: #cbd5e1;    /* Light mode: slate-300 */
+  --edge-color: #94a3b8;     /* Light mode: slate-400 */
+  --canvas-bg: #f8fafc;      /* Light mode: slate-50 */
+}
+
+/* Override variables when the .dark class is present */
+.dark {
+  --node-bg: #1e293b;        /* Dark mode: slate-800 */
+  --node-text: #f8fafc;      /* Dark mode: slate-50 */
+  --node-border: #475569;    /* Dark mode: slate-600 */
+  --edge-color: #64748b;     /* Dark mode: slate-500 */
+  --canvas-bg: #0f172a;      /* Dark mode: slate-900 */
+}
+
+/* Ensure the root element fills the screen */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* React Flow styling overrides */
+.react-flow__node {
+  border-radius: 8px;
+  /* Use the variable for border color */
+  border-color: var(--node-border); 
+}
+
+.react-flow__handle {
+  background: #94a3b8;
+  width: 8px;
+  height: 8px;
+}
+
+/* Selected edge highlight */
+.react-flow__edge.selected path {
+  stroke: #6366f1;   /* Indigo highlight */
+  stroke-width: 2.5;
+}
+
+/* Hover pe halka sa highlight (optional) */
+.react-flow__edge path:hover {
+  stroke-width: 2.2;
+}
